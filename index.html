@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografia CSC Impulsa 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js ja no és necessari per la taula, però el deixo si cal més endavant -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Elimino la lògica de Chart.js ja que no s'utilitzarà */
+        
+        /* Estil per a la línia de temps simplificada */
+        .timeline-point {
+            flex-grow: 1;
+            text-align: center;
+            padding: 0 4px; /* Petit padding per evitar col·lisions de text */
+        }
+        .timeline-date {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem; /* Mida de font lleugerament més petita per mòbils */
+        }
+        .timeline-description {
+            margin-top: 1rem;
+            font-size: 0.85rem; /* Mida de font lleugerament més petita per mòbils */
+        }
+        .timeline-marker-container {
+            position: relative;
+            height: 1rem; /* Alçada per al punt i la línia */
+        }
+        .timeline-marker {
+            width: 1rem;
+            height: 1rem;
+            background-color: #F7B733;
+            border-radius: 9999px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            z-index: 10;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 0;
+            top: 0.4375rem; /* Alineació amb el centre del punt */
+            width: 100%;
+            height: 0.125rem; /* 2px */
+            background-color: #d1d5db; /* gray-300 */
+            z-index: 0;
+        }
+        /* Ajustos per a desktop */
+        @media (min-width: 768px) {
+            .timeline-date {
+                font-size: 1.125rem; /* md:text-lg */
+            }
+            .timeline-description {
+                font-size: 1rem; /* md:text-base */
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#7209B7] to-[#F72585]">
+                CSC Impulsa 2026
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 mt-2">
+                Impulsant la innovació al sistema públic de salut i social de Catalunya.
+            </p>
+        </header>
+
+        <section class="mb-16">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-[#7209B7] mb-2">Objectius del Programa</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    El CSC Impulsa actua com a catalitzador del canvi amb tres pilars fonamentals per transformar el SISCAT.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-transform transform hover:scale-105">
+                    <span class="text-5xl">💡</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-4 mb-2">Donar Visibilitat</h3>
+                    <p class="text-gray-600">Donar visibilitat i suport a iniciatives innovadores dins del sistema públic.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-transform transform hover:scale-105">
+                    <span class="text-5xl">🤝</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-4 mb-2">Impulsar Col·laboració</h3>
+                    <p class="text-gray-600">Fomentar la col·laboració entre institucions públiques i agents privats compromesos.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transition-transform transform hover:scale-105">
+                    <span class="text-5xl">🏆</span>
+                    <h3 class="text-xl font-bold text-gray-900 mt-4 mb-2">Crear Connexions</h3>
+                    <p class="text-gray-600">Crear un espai de trobada, reconeixement i connexió entre els impulsors del canvi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ: HISTÒRIA I IMPACTE CREIXENT (Amb Taula) -->
+        <section class="mb-16">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-[#F72585] mb-2">Història i Impacte Creixent</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Les dades de les edicions anteriors reafirmen l'interès creixent i la consolidació del programa.
+                </p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-10 max-w-3xl mx-auto">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-200">
+                                <th class="p-4 text-sm font-semibold text-gray-700 uppercase tracking-wider rounded-tl-lg">Edició</th>
+                                <th class="p-4 text-sm font-semibold text-gray-700 uppercase tracking-wider text-center">Projectes Presentats</th>
+                                <th class="p-4 text-sm font-semibold text-gray-700 uppercase tracking-wider text-center">Finalistes</th>
+                                <th class="p-4 text-sm font-semibold text-gray-700 uppercase tracking-wider text-center rounded-tr-lg">Projectes Impulsats</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-red-50/50 transition duration-150">
+                                <td class="p-4 font-bold text-[#F72585]">2022 (1a)</td>
+                                <td class="p-4 text-center text-gray-800">60</td>
+                                <td class="p-4 text-center text-gray-800">14</td>
+                                <td class="p-4 text-center text-lg font-bold text-green-600">3</td>
+                            </tr>
+                            <tr class="hover:bg-red-50/50 transition duration-150">
+                                <td class="p-4 font-bold text-[#F72585]">2024 (2a)</td>
+                                <td class="p-4 text-center text-gray-800">158</td>
+                                <td class="p-4 text-center text-gray-800">26</td>
+                                <td class="p-4 text-center text-lg font-bold text-green-600">8</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 text-center">
+                    <p class="text-gray-700">
+                        Aquestes dades demostren un creixement significatiu en la participació, consolidant el CSC Impulsa com a motor de canvi i espai de connexió essencial.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- FI SECCIÓ: HISTÒRIA I IMPACTE CREIXENT -->
+
+
+        <section class="mb-16">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-[#00A9E0] mb-2">Format i Organització dels Premis</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    L'edició 2026 s'estructura en dos tipus de projectes per donar suport a diferents fases de maduresa de la innovació.
+                </p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <div class="flex flex-col md:flex-row justify-center items-center md:items-start text-center">
+                    <div class="flex-1 p-4">
+                        <div class="bg-[#7209B7] text-white rounded-lg shadow-lg p-6">
+                            <h3 class="text-2xl font-bold mb-3">1. Idees Compartides</h3>
+                            <ul class="text-left list-disc list-inside space-y-2">
+                                <li><strong>Fase:</strong> Inicials</li>
+                                <li><strong>Enfocament:</strong> Projectes col·laboratius (més d'una entitat del SISCAT)</li>
+                                <li><strong>Objectiu:</strong> Buscar un impuls inicial</li>
+                                <li><strong>Categoria:</strong> Única i genèrica</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center p-4">
+                        <span class="text-4xl text-gray-400">+</span>
+                    </div>
+                    <div class="flex-1 p-4">
+                        <div class="bg-[#F72585] text-white rounded-lg shadow-lg p-6">
+                            <h3 class="text-2xl font-bold mb-3">2. Històries d'Èxit</h3>
+                            <ul class="text-left list-disc list-inside space-y-2">
+                                <li><strong>Fase:</strong> Totalment implementats</li>
+                                <li><strong>Enfocament:</strong> Casos d'èxit en institucions</li>
+                                <li><strong>Objectiu:</strong> Donar a conèixer resultats i estudiar replicabilitat</li>
+                                <li><strong>Categoria:</strong> Múltiples, per temàtiques (ex. Diabetis)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <p class="text-gray-700 max-w-2xl mx-auto">
+                        Tots los projectes seran avaluats per un jurat d'experts per garantir la transparència i l'objectivitat del procés de selecció.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ: CALENDARI PREVIST 2026 (Format Centrat i Assistents a sota) -->
+        <section class="mb-16">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-[#F7B733] mb-2">Calendari Previst 2026</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Marqueu aquestes dates clau per a la tercera edició del CSC Impulsa.
+                </p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-4 md:p-8">
+                
+                <!-- TIMELINE SIMPLIFICADA (Usant Flexbox per al centrat i la responsivitat) -->
+                <div class="relative py-8"> 
+                    <!-- Línia horitzontal de fons (sempre estesa) -->
+                    <div class="timeline-line"></div>
+
+                    <div class="flex justify-around items-start relative z-10">
+                        
+                        <!-- Punt 1: Juny 2026 -->
+                        <div class="timeline-point">
+                            <!-- Data (A dalt de la línia) -->
+                            <div class="timeline-date font-bold text-gray-900">Juny 2026</div>
+                            <!-- Punt (A sobre la línia) -->
+                            <div class="timeline-marker-container">
+                                <div class="timeline-marker"></div>
+                            </div>
+                            <!-- Descripció (A sota de la línia) -->
+                            <div class="timeline-description text-gray-600">Convocatòria de projectes</div>
+                        </div>
+
+                        <!-- Punt 2: Octubre 2026 -->
+                        <div class="timeline-point">
+                            <!-- Data (A dalt de la línia) -->
+                            <div class="timeline-date font-bold text-gray-900">Octubre 2026</div>
+                            <!-- Punt (A sobre la línia) -->
+                            <div class="timeline-marker-container">
+                                <div class="timeline-marker"></div>
+                            </div>
+                            <!-- Descripció (A sota de la línia) -->
+                            <div class="timeline-description text-gray-600">Avaluació dels projectes</div>
+                        </div>
+
+                        <!-- Punt 3: Novembre 2026 -->
+                        <div class="timeline-point">
+                            <!-- Data (A dalt de la línia) -->
+                            <div class="timeline-date font-bold text-gray-900">Novembre 2026</div>
+                            <!-- Punt (A sobre la línia) -->
+                            <div class="timeline-marker-container">
+                                <div class="timeline-marker"></div>
+                            </div>
+                            <!-- Descripció (A sota de la línia) -->
+                            <div class="timeline-description text-gray-600">Acte de lliurament de premis</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- FI TIMELINE SIMPLIFICADA -->
+
+                <!-- Assistents Previstos (Ara a sota i centrat) -->
+                <div class="mt-8 pt-4 border-t border-gray-200 text-center">
+                    <div class="flex flex-col items-center">
+                        <span class="text-4xl md:text-5xl">👥</span>
+                        <div class="text-4xl md:text-5xl font-extrabold text-[#F7B733]">150-200</div>
+                        <p class="text-lg text-gray-600 font-semibold">Assistents Previstos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FI SECCIÓ: CALENDARI PREVIST 2026 -->
+
+        <section class="mb-16">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-[#FC4A1A] mb-2">Oportunitats de Patrocini</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Connecteu amb els líders de la innovació sanitària i doneu visibilitat al vostre compromís.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg border-4 border-[#F72585] p-8 flex flex-col">
+                    <h3 class="text-3xl font-extrabold text-[#F72585] mb-4">Categoria A: Impulsors d'Història d'Èxit</h3>
+                    <p class="text-4xl font-bold text-gray-900 mb-4">15.000 €</p>
+                    <p class="text-gray-600 mb-6 font-semibold">Patrocini únic i exclusiu per categoria temàtica (ex. Diabetis).</p>
+                    <ul class="text-gray-700 list-disc list-inside space-y-2 flex-grow">
+                        <li>Logotip en mida gran i destacada</li>
+                        <li>Presència a la pantalla de l'escenari</li>
+                        <li>Menció a comunicacions i xarxes</li>
+                        <li>5 invitacions a l'acte</li>
+                        <li>Accés a totes les fitxes dels projectes</li>
+                        <li>Accés a la deliberació del jurat (sense vot)</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg border-4 border-[#7209B7] p-8 flex flex-col">
+                    <h3 class="text-3xl font-extrabold text-[#7209B7] mb-4">Categoria B: Impulsors d'Idees Compartides</h3>
+                    <p class="text-4xl font-bold text-gray-900 mb-4">Variable</p>
+                    <p class="text-gray-600 mb-6 font-semibold">Contribució ajustada en funció de la mida de l'empresa.</p>
+                    <ul class="text-gray-700 list-disc list-inside space-y-2 flex-grow">
+                        <li>Logotip en tots els materials</li>
+                        <li>Menció a comunicacions i xarxes</li>
+                        <li>3 invitacions a l'acte</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-16">
+            <div class="bg-white rounded-lg shadow-md p-8 max-w-3xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Contacteu-nos</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    Per a més informació sobre la presentació de projectes o les oportunitats de patrocini, contacteu amb:
+                </p>
+                <p class="text-xl font-semibold text-gray-800">Àrea d'Innovació i Partenariat</p>
+                <a href="mailto:aip@consorci.org" class="text-xl text-[#00A9E0] hover:underline font-bold">
+                    aip@consorci.org
+                </a>
+                <p class="mt-8 text-sm text-gray-500">Organitza: Consorci de Salut i Social de Catalunya</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            // El codi de Chart.js ha estat eliminat ja que la secció d'impacte ara és una taula HTML.
+        });
+    </script>
+
+</body>
+</html>
